@@ -1,0 +1,35 @@
+name: Publish VoiceTutor glossary
+on:
+  push:
+    branches: [main]
+    paths:
+      - glossary-site.zip
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the verified static site
+        run: |
+          unzip -q glossary-site.zip -d _site
+          test -f _site/index.html
+          test -f _site/api/v1/terms/wer.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
