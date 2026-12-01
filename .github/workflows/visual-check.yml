@@ -1,32 +1,37 @@
 name: Check glossary design
 on:
-  push:
+  workflow_run:
+    workflows: ["Publish VoiceTutor glossary"]
+    types: [completed]
     branches: [main]
-    paths:
-      - glossary-site.zip
-      - .github/workflows/visual-check.yml
-      - .github/scripts/visual-check.cjs
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   browser:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install browser test driver
         run: npm install --prefix "$RUNNER_TEMP/vt-driver" --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
-      - name: Check desktop, mobile, themes and navigation
+      - name: Check published desktop and mobile layouts
+        env:
+          VT_SITE: https://zaharenkoliza.github.io/voicetutor-glossary-itmo/
         run: |
-          unzip -q glossary-site.zip -d "$RUNNER_TEMP/vt-site"
-          python3 -m http.server 8809 --bind 127.0.0.1 --directory "$RUNNER_TEMP/vt-site" >/tmp/vt-http.log 2>&1 &
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          server=$!
-          curl --retry 8 --retry-connrefused --retry-delay 1 --fail -s http://127.0.0.1:8809/ >/dev/null
+          unzip -p glossary-site.zip theme.css > "$RUNNER_TEMP/expected.css"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            curl --fail --silent --retry 2 -o "$RUNNER_TEMP/published.css" "${VT_SITE}theme.css?rev=${GITHUB_SHA}" || true
+            cmp -s "$RUNNER_TEMP/expected.css" "$RUNNER_TEMP/published.css" && break
+            sleep 4
+          done
+          cmp -s "$RUNNER_TEMP/expected.css" "$RUNNER_TEMP/published.css"
           CHROME_BIN="$(command -v google-chrome)" NODE_PATH="$RUNNER_TEMP/vt-driver/node_modules" node .github/scripts/visual-check.cjs
       - name: Save preview images
         if: always()
