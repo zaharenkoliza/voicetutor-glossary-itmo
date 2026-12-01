@@ -1,0 +1,38 @@
+name: Check glossary design
+on:
+  push:
+    branches: [main]
+    paths:
+      - glossary-site.zip
+      - .github/workflows/visual-check.yml
+      - .github/scripts/visual-check.cjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test driver
+        run: npm install --prefix "$RUNNER_TEMP/vt-driver" --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
+      - name: Check desktop, mobile, themes and navigation
+        run: |
+          unzip -q glossary-site.zip -d "$RUNNER_TEMP/vt-site"
+          python3 -m http.server 8809 --bind 127.0.0.1 --directory "$RUNNER_TEMP/vt-site" >/tmp/vt-http.log 2>&1 &
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          server=$!
+          curl --retry 8 --retry-connrefused --retry-delay 1 --fail -s http://127.0.0.1:8809/ >/dev/null
+          CHROME_BIN="$(command -v google-chrome)" NODE_PATH="$RUNNER_TEMP/vt-driver/node_modules" node .github/scripts/visual-check.cjs
+      - name: Save preview images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: glossary-previews
+          path: screenshots/
+          retention-days: 7
+          if-no-files-found: ignore

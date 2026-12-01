@@ -1,0 +1,76 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright-core");
+const base = process.env.VT_SITE || "http://127.0.0.1:8809/";
+const out = process.env.VT_SCREENSHOTS || "screenshots";
+fs.mkdirSync(out, {recursive:true});
+
+(async () => {
+  const browser = await chromium.launch({executablePath:process.env.CHROME_BIN || "/usr/bin/google-chrome", headless:true, args:["--no-sandbox"]});
+  const context = await browser.newContext({colorScheme:"light", viewport:{width:1360,height:940}, deviceScaleFactor:1});
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  const shot = name => page.screenshot({path:path.join(out,name+".png"),fullPage:true,animations:"disabled"});
+  try {
+    await page.goto(base);
+    await page.locator("#term-title").waitFor();
+    await page.locator("#asx-nav nav").waitFor();
+    await page.locator('[data-asx-action] a:not([data-asx-fallback])').first().waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator("#entries a").count(),51);
+    assert.equal(await page.locator("#term-title").innerText(),"Доля словесных ошибок");
+    assert.equal(await page.locator(".words .target").innerText(),"двух");
+    assert.equal(await page.locator("#theme-control button").count(),1);
+    await shot("desktop");
+    await page.keyboard.press("/");
+    assert.equal(await page.locator("#query").evaluate(el=>el===document.activeElement),true);
+    await page.locator("#query").fill("WER");
+    assert.equal(await page.locator("#entries a").count(),1);
+    await shot("dictionary");
+    await page.getByRole("link",{name:"Показать на карте"}).click();
+    await page.locator(".graph-wide").waitFor();
+    await shot("map");
+    await page.locator('.graph-wide a[href="#map/reference"]').click();
+    await page.getByRole("link",{name:"Открыть определение"}).click();
+    assert.equal(await page.locator("#term-title").innerText(),"Эталонная транскрипция");
+    await page.locator("#query").fill("no-such-term");
+    await page.getByRole("heading",{name:"Термины не найдены"}).waitFor();
+    await page.getByRole("button",{name:"Сбросить поиск и фильтр"}).click();
+    await page.locator("#group").selectOption("speech");
+    assert.equal(await page.locator("#entries a").count(),9);
+    await page.locator('#asx-nav a[href="#sources"]').click();
+    assert.equal(await page.locator(".source-card").count(),14);
+    await page.locator('#asx-nav a[href="#api"]').click();
+    assert.equal(await page.locator(".endpoint").count(),7);
+    await page.locator('#asx-nav a[href="#term/wer"]').click();
+    await page.getByRole("button",{name:"Включить тёмную тему"}).click();
+    await page.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
+    await page.reload();
+    await page.getByRole("button",{name:"Включить светлую тему"}).waitFor();
+    await shot("dark");
+    await page.getByRole("button",{name:"Включить светлую тему"}).click();
+    for (const width of [390,320]) {
+      await page.setViewportSize({width,height:844});
+      await page.goto(base+"#term/wer");
+      await page.getByRole("button",{name:"Указатель и фильтр разделов"}).waitFor();
+      assert.equal(await page.locator("#index-body").isVisible(),false);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),true,`Overflow at ${width}`);
+      if(width===390) await shot("mobile");
+      await page.locator("#query").fill("ASR");
+      await page.locator('#entries a[href="#term/asr"]').click();
+      assert.equal(await page.locator("#index-body").isVisible(),false);
+      await page.getByRole("link",{name:"Показать на карте"}).click();
+      assert.equal(await page.locator(".graph-small").isVisible(),true);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),true,`Map overflow at ${width}`);
+    }
+    await page.goto(base+"method.html#nir");
+    await page.getByRole("heading",{name:"Метрики НИР № 2"}).waitFor();
+    assert.equal(await page.locator("#asx-nav a[aria-current]").count(),1);
+    assert.deepEqual(errors,[]);
+    const api=await context.request.get(new URL("api/v1/health.json",base).href);
+    assert.equal((await api.json()).terms,51);
+    console.log("PASS. Astryx components, both themes, keyboard search, group filters, sources, API, term graph, 1360 / 390 / 320 px.");
+  } finally { await browser.close(); }
+})().catch(err=>{console.error(err);process.exitCode=1;});
