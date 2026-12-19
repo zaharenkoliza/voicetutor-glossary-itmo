@@ -1,0 +1,98 @@
+UTC 2026-12-19T13:41:33+00:00
+revision=5824298d88cc0652436b40fff915da75a63c0452
+run=https://github.com/zaharenkoliza/voicetutor-glossary-itmo/actions/runs/50494337192
+$ docker version --format 'Docker client={{.Client.Version}} server={{.Server.Version}}'
+Docker client=28.0.4 server=28.0.4
+$ docker build -t voicetutor-glossary:1.0 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 497B 0.0s done
+#1 DONE 0.0s
+
+#2 [auth] library/golang:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27.1-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 77B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.51MB 0.0s done
+#5 DONE 0.0s
+
+#6 [build 1/5] FROM docker.io/library/golang:1.27.1-alpine@sha256:8a5910f31396cd4d89662f56c68b3ae31d374308270a1c3bd96672ee5ed43414
+#6 resolve docker.io/library/golang:1.27.1-alpine@sha256:8a5910f31396cd4d89662f56c68b3ae31d374308270a1c3bd96672ee5ed43414 done
+#6 extracting sha256:aa6e7f3ded592e443fd9ff13e0934fc149b642f26b962019d38fc8879f8764d1
+#6 sha256:aa6e7f3ded592e443fd9ff13e0934fc149b642f26b962019d38fc8879f8764d1 247.53kB / 247.53kB 0.0s done
+#6 sha256:ef1dbfdbb5d59bdeac07b1398a9f0808b453513bf6a76eb3ffd509a284483095 18.87MB / 71.08MB 0.1s
+#6 sha256:1e707d1be9b7cfef08708f1d35029e5e65c69766a1e39e2c027d0acd54b8e7b5 126B / 126B 0.0s done
+#6 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.1s done
+#6 sha256:8a5910f31396cd4d89662f56c68b3ae31d374308270a1c3bd96672ee5ed43414 10.29kB / 10.29kB done
+#6 sha256:cd9a32216aee5667f957a62d13a10032a63fd58e14b3f3d9cc8c2122f501e95e 1.92kB / 1.92kB done
+#6 sha256:340a7d186a598086366ea5264e8c6e74e4dee36dc2d70ac0f621b6b28930a786 2.19kB / 2.19kB done
+#6 extracting sha256:aa6e7f3ded592e443fd9ff13e0934fc149b642f26b962019d38fc8879f8764d1 0.1s done
+#6 sha256:ef1dbfdbb5d59bdeac07b1398a9f0808b453513bf6a76eb3ffd509a284483095 65.01MB / 71.08MB 0.2s
+#6 sha256:ef1dbfdbb5d59bdeac07b1398a9f0808b453513bf6a76eb3ffd509a284483095 71.08MB / 71.08MB 0.4s
+#6 sha256:ef1dbfdbb5d59bdeac07b1398a9f0808b453513bf6a76eb3ffd509a284483095 71.08MB / 71.08MB 0.9s done
+#6 extracting sha256:ef1dbfdbb5d59bdeac07b1398a9f0808b453513bf6a76eb3ffd509a284483095
+#6 extracting sha256:ef1dbfdbb5d59bdeac07b1398a9f0808b453513bf6a76eb3ffd509a284483095 3.5s done
+#6 extracting sha256:1e707d1be9b7cfef08708f1d35029e5e65c69766a1e39e2c027d0acd54b8e7b5
+#6 extracting sha256:1e707d1be9b7cfef08708f1d35029e5e65c69766a1e39e2c027d0acd54b8e7b5 done
+#6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#6 DONE 8.9s
+
+#7 [build 2/5] WORKDIR /src
+#7 DONE 0.0s
+
+#8 [build 3/5] COPY go.mod server.go ./
+#8 DONE 0.0s
+
+#9 [build 4/5] COPY dist/ dist/
+#9 DONE 0.0s
+
+#10 [build 5/5] RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w -buildid=" -o /out/glossary .
+#10 DONE 10.7s
+
+#11 [stage-1 1/1] COPY --from=build /out/glossary /glossary
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers 0.0s done
+#12 writing image sha256:03a6f4e1e02412a4b6342e49716a2d51c46c6c3fcbd5a3a403a8c2f2d5a16385 done
+#12 naming to docker.io/library/voicetutor-glossary:1.0 done
+#12 DONE 0.0s
+$ docker image inspect voicetutor-glossary:1.0 --format '{{.Id}} {{.Os}}/{{.Architecture}}'
+sha256:03a6f4e1e02412a4b6342e49716a2d51c46c6c3fcbd5a3a403a8c2f2d5a16385 linux/amd64
+$ docker run -d --name vt-6bf76b04 -p 127.0.0.1::8080 --read-only --cap-drop=ALL --health-interval=2s voicetutor-glossary:1.0
+2b6a96aa84224da46340c535ef35d7d85d46e17656a4b431de6c9890f7dcc32f
+$ docker port 2b6a96aa8422 8080/tcp
+127.0.0.1:32768
+$ docker inspect --format '{{.State.Status}} {{.State.Health.Status}} {{.Image}}' 2b6a96aa8422
+running healthy sha256:03a6f4e1e02412a4b6342e49716a2d51c46c6c3fcbd5a3a403a8c2f2d5a16385
+$ docker exec 2b6a96aa8422 /glossary healthcheck
+ok
+GET / -> 200 bytes=46355
+GET /app.js -> 200 bytes=17682
+GET /style.css -> 200 bytes=21999
+GET /method.html -> 200 bytes=5512
+GET /mindmap.svg -> 200 bytes=16628
+GET /api/v1/health.json -> 200 bytes=58
+health={"status":"ok","version":"1.0.0","terms":51}
+GET /api/v1/terms.json -> 200 bytes=37969
+GET /api/v1/groups.json -> 200 bytes=1076
+GET /api/v1/graph.json -> 200 bytes=13327
+GET /api/v1/sources.json -> 200 bytes=4187
+GET /api/v1/terms/wer.json -> 200 bytes=727
+cards=51 groups=5 edges=63 sources=14
+HEAD /api/v1/terms/wer.json -> 200 bytes=0
+GET /api/v1/terms/unknown-id.json -> 404 bytes=19
+POST /api/v1/terms.json -> 405 bytes=19
+$ docker rm -f 2b6a96aa8422
+2b6a96aa8422
+$ docker save -o /home/runner/work/voicetutor-glossary-itmo/voicetutor-glossary-itmo/out/images/glossary-linux-amd64.tar voicetutor-glossary:1.0
+sha256=8cd85ffe66e03b6c4ba3413ee2c32736f8fee9d12e90968673d1a42a6dea66a2  glossary-linux-amd64.tar
+PASS linux/amd64 build + run + HTTP

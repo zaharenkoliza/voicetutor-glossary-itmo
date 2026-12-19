@@ -1,0 +1,36 @@
+UTC 2026-12-19T13:41:59+00:00
+revision=5824298d88cc0652436b40fff915da75a63c0452
+run=https://github.com/zaharenkoliza/voicetutor-glossary-itmo/actions/runs/50494337192
+$ docker version --format 'Docker client={{.Client.Version}} server={{.Server.Version}}'
+Docker client=28.0.4 server=28.0.4
+$ docker load -i /home/runner/work/voicetutor-glossary-itmo/voicetutor-glossary-itmo/out/images/glossary-linux-arm64.tar
+Loaded image: voicetutor-glossary:1.0
+$ docker image inspect voicetutor-glossary:1.0 --format '{{.Id}} {{.Os}}/{{.Architecture}}'
+sha256:acb789cd1c669de86fb26fe5a2d9470931e0293d19d6fed977766879b9cfb54f linux/arm64
+$ docker run -d --name vt-feb23427 -p 127.0.0.1::8080 --read-only --cap-drop=ALL --health-interval=2s voicetutor-glossary:1.0
+8c02e9cd619b3c8967acfb007e4b7669f7e0ea2cdfa6ac9a137a9a2d48027dc5
+$ docker port 8c02e9cd619b 8080/tcp
+127.0.0.1:32769
+$ docker inspect --format '{{.State.Status}} {{.State.Health.Status}} {{.Image}}' 8c02e9cd619b
+running healthy sha256:acb789cd1c669de86fb26fe5a2d9470931e0293d19d6fed977766879b9cfb54f
+$ docker exec 8c02e9cd619b /glossary healthcheck
+ok
+GET / -> 200 bytes=46355
+GET /app.js -> 200 bytes=17682
+GET /style.css -> 200 bytes=21999
+GET /method.html -> 200 bytes=5512
+GET /mindmap.svg -> 200 bytes=16628
+GET /api/v1/health.json -> 200 bytes=58
+health={"status":"ok","version":"1.0.0","terms":51}
+GET /api/v1/terms.json -> 200 bytes=37969
+GET /api/v1/groups.json -> 200 bytes=1076
+GET /api/v1/graph.json -> 200 bytes=13327
+GET /api/v1/sources.json -> 200 bytes=4187
+GET /api/v1/terms/wer.json -> 200 bytes=727
+cards=51 groups=5 edges=63 sources=14
+HEAD /api/v1/terms/wer.json -> 200 bytes=0
+GET /api/v1/terms/unknown-id.json -> 404 bytes=19
+POST /api/v1/terms.json -> 405 bytes=19
+$ docker rm -f 8c02e9cd619b
+8c02e9cd619b
+PASS linux/arm64 load + run + HTTP
