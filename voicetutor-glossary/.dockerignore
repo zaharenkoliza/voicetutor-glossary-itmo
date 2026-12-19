@@ -1,0 +1,6 @@
+*
+!go.mod
+!server.go
+!dist
+!dist/**
+

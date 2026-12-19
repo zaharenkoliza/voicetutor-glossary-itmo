@@ -1,0 +1,576 @@
+{
+  "nodes": [
+    {
+      "id": "vui",
+      "title": "Голосовой интерфейс",
+      "group": "speech"
+    },
+    {
+      "id": "text-mode",
+      "title": "Текстовый интерфейс",
+      "group": "speech"
+    },
+    {
+      "id": "asr",
+      "title": "Распознавание речи",
+      "group": "speech"
+    },
+    {
+      "id": "tts",
+      "title": "Синтез речи",
+      "group": "speech"
+    },
+    {
+      "id": "transcript",
+      "title": "Транскрипция распознавателя",
+      "group": "speech"
+    },
+    {
+      "id": "reference",
+      "title": "Эталонная транскрипция",
+      "group": "speech"
+    },
+    {
+      "id": "confidence",
+      "title": "Уверенность распознавателя",
+      "group": "speech"
+    },
+    {
+      "id": "web-speech",
+      "title": "Браузерный речевой API",
+      "group": "speech"
+    },
+    {
+      "id": "nlu",
+      "title": "Понимание естественного языка",
+      "group": "speech"
+    },
+    {
+      "id": "its",
+      "title": "Интеллектуальная обучающая система",
+      "group": "tutoring"
+    },
+    {
+      "id": "tutor",
+      "title": "ИИ-тьютор",
+      "group": "tutoring"
+    },
+    {
+      "id": "llm",
+      "title": "Большая языковая модель",
+      "group": "tutoring"
+    },
+    {
+      "id": "prompt",
+      "title": "Системная инструкция",
+      "group": "tutoring"
+    },
+    {
+      "id": "socratic",
+      "title": "Сократовский диалог",
+      "group": "tutoring"
+    },
+    {
+      "id": "hint",
+      "title": "Учебная подсказка",
+      "group": "tutoring"
+    },
+    {
+      "id": "turn",
+      "title": "Диалоговый ход",
+      "group": "tutoring"
+    },
+    {
+      "id": "intent",
+      "title": "Коммуникативное намерение",
+      "group": "tutoring"
+    },
+    {
+      "id": "direct",
+      "title": "Выдача готового решения",
+      "group": "tutoring"
+    },
+    {
+      "id": "wer",
+      "title": "Доля словесных ошибок",
+      "group": "metrics"
+    },
+    {
+      "id": "command-error",
+      "title": "Доля реплик с ошибкой",
+      "group": "metrics"
+    },
+    {
+      "id": "ira",
+      "title": "Точность распознавания намерения",
+      "group": "metrics"
+    },
+    {
+      "id": "coverage",
+      "title": "Доля профильных обращений",
+      "group": "metrics"
+    },
+    {
+      "id": "latency",
+      "title": "Задержка голосового ответа",
+      "group": "metrics"
+    },
+    {
+      "id": "tsr",
+      "title": "Доля самостоятельно решённых задач",
+      "group": "metrics"
+    },
+    {
+      "id": "tts-time",
+      "title": "Время до решения",
+      "group": "metrics"
+    },
+    {
+      "id": "hint-count",
+      "title": "Число подсказок",
+      "group": "metrics"
+    },
+    {
+      "id": "fcrr",
+      "title": "Первый правильный ответ после подсказок",
+      "group": "metrics"
+    },
+    {
+      "id": "dcr",
+      "title": "Воспринимаемая связность диалога",
+      "group": "metrics"
+    },
+    {
+      "id": "error-type",
+      "title": "Типология ошибок взаимодействия",
+      "group": "metrics"
+    },
+    {
+      "id": "effectiveness",
+      "title": "Результативность",
+      "group": "metrics"
+    },
+    {
+      "id": "efficiency",
+      "title": "Продуктивность взаимодействия",
+      "group": "metrics"
+    },
+    {
+      "id": "satisfaction",
+      "title": "Удовлетворённость взаимодействием",
+      "group": "metrics"
+    },
+    {
+      "id": "effort",
+      "title": "Субъективное усилие",
+      "group": "metrics"
+    },
+    {
+      "id": "requests",
+      "title": "Число обращений к тьютору",
+      "group": "metrics"
+    },
+    {
+      "id": "condition",
+      "title": "Экспериментальное условие",
+      "group": "design"
+    },
+    {
+      "id": "within",
+      "title": "Внутрисубъектный дизайн",
+      "group": "design"
+    },
+    {
+      "id": "counterbalance",
+      "title": "Контрбалансировка",
+      "group": "design"
+    },
+    {
+      "id": "carryover",
+      "title": "Эффект переноса",
+      "group": "design"
+    },
+    {
+      "id": "session",
+      "title": "Экспериментальная сессия",
+      "group": "design"
+    },
+    {
+      "id": "block",
+      "title": "Блок заданий",
+      "group": "design"
+    },
+    {
+      "id": "attempt",
+      "title": "Попытка решения задачи",
+      "group": "design"
+    },
+    {
+      "id": "practice",
+      "title": "Тренировочный блок",
+      "group": "design"
+    },
+    {
+      "id": "task-set",
+      "title": "Набор заданий",
+      "group": "design"
+    },
+    {
+      "id": "event",
+      "title": "Событие взаимодействия",
+      "group": "data"
+    },
+    {
+      "id": "log",
+      "title": "Журнал событий",
+      "group": "data"
+    },
+    {
+      "id": "timestamp",
+      "title": "Временная метка",
+      "group": "data"
+    },
+    {
+      "id": "monotonic",
+      "title": "Монотонное время",
+      "group": "data"
+    },
+    {
+      "id": "outcome",
+      "title": "Исход попытки",
+      "group": "data"
+    },
+    {
+      "id": "survey",
+      "title": "Анкета после блока",
+      "group": "data"
+    },
+    {
+      "id": "missing",
+      "title": "Пропущенное наблюдение",
+      "group": "data"
+    },
+    {
+      "id": "json",
+      "title": "Экспорт JSON",
+      "group": "data"
+    }
+  ],
+  "edges": [
+    {
+      "from": "vui",
+      "relation": "использует",
+      "to": "asr"
+    },
+    {
+      "from": "vui",
+      "relation": "использует",
+      "to": "tts"
+    },
+    {
+      "from": "web-speech",
+      "relation": "предоставляет интерфейс для",
+      "to": "asr"
+    },
+    {
+      "from": "web-speech",
+      "relation": "предоставляет интерфейс для",
+      "to": "tts"
+    },
+    {
+      "from": "asr",
+      "relation": "создаёт",
+      "to": "transcript"
+    },
+    {
+      "from": "asr",
+      "relation": "оценивается с помощью",
+      "to": "wer"
+    },
+    {
+      "from": "transcript",
+      "relation": "сопровождается оценкой",
+      "to": "confidence"
+    },
+    {
+      "from": "transcript",
+      "relation": "служит входом для",
+      "to": "nlu"
+    },
+    {
+      "from": "nlu",
+      "relation": "определяет",
+      "to": "intent"
+    },
+    {
+      "from": "wer",
+      "relation": "сопоставляет с эталоном",
+      "to": "transcript"
+    },
+    {
+      "from": "wer",
+      "relation": "требует",
+      "to": "reference"
+    },
+    {
+      "from": "command-error",
+      "relation": "требует",
+      "to": "reference"
+    },
+    {
+      "from": "command-error",
+      "relation": "сопоставляет с эталоном",
+      "to": "transcript"
+    },
+    {
+      "from": "ira",
+      "relation": "измеряет точность определения",
+      "to": "intent"
+    },
+    {
+      "from": "coverage",
+      "relation": "классифицирует по теме",
+      "to": "turn"
+    },
+    {
+      "from": "tutor",
+      "relation": "относится к классу",
+      "to": "its"
+    },
+    {
+      "from": "tutor",
+      "relation": "использует",
+      "to": "llm"
+    },
+    {
+      "from": "prompt",
+      "relation": "задаёт правила для",
+      "to": "llm"
+    },
+    {
+      "from": "socratic",
+      "relation": "направляет выбор",
+      "to": "hint"
+    },
+    {
+      "from": "tutor",
+      "relation": "может вести",
+      "to": "socratic"
+    },
+    {
+      "from": "tutor",
+      "relation": "участвует в",
+      "to": "turn"
+    },
+    {
+      "from": "hint",
+      "relation": "представляет собой",
+      "to": "turn"
+    },
+    {
+      "from": "direct",
+      "relation": "представляет собой",
+      "to": "turn"
+    },
+    {
+      "from": "tsr",
+      "relation": "оценивает",
+      "to": "effectiveness"
+    },
+    {
+      "from": "tsr",
+      "relation": "учитывает",
+      "to": "outcome"
+    },
+    {
+      "from": "direct",
+      "relation": "влияет на интерпретацию",
+      "to": "tsr"
+    },
+    {
+      "from": "hint-count",
+      "relation": "подсчитывает",
+      "to": "hint"
+    },
+    {
+      "from": "requests",
+      "relation": "подсчитывает пользовательские",
+      "to": "turn"
+    },
+    {
+      "from": "fcrr",
+      "relation": "учитывает",
+      "to": "hint"
+    },
+    {
+      "from": "fcrr",
+      "relation": "учитывает",
+      "to": "outcome"
+    },
+    {
+      "from": "dcr",
+      "relation": "фиксируется через",
+      "to": "survey"
+    },
+    {
+      "from": "error-type",
+      "relation": "описывает сбои в",
+      "to": "socratic"
+    },
+    {
+      "from": "error-type",
+      "relation": "описывает сбои в",
+      "to": "asr"
+    },
+    {
+      "from": "tts-time",
+      "relation": "измеряется для",
+      "to": "attempt"
+    },
+    {
+      "from": "tts-time",
+      "relation": "характеризует затраты времени при оценке",
+      "to": "efficiency"
+    },
+    {
+      "from": "latency",
+      "relation": "включает время",
+      "to": "asr"
+    },
+    {
+      "from": "latency",
+      "relation": "включает время",
+      "to": "tts"
+    },
+    {
+      "from": "latency",
+      "relation": "вычисляется по меткам",
+      "to": "event"
+    },
+    {
+      "from": "satisfaction",
+      "relation": "может оцениваться через",
+      "to": "survey"
+    },
+    {
+      "from": "effort",
+      "relation": "оценивается через",
+      "to": "survey"
+    },
+    {
+      "from": "condition",
+      "relation": "может задаваться через",
+      "to": "vui"
+    },
+    {
+      "from": "condition",
+      "relation": "может задаваться через",
+      "to": "text-mode"
+    },
+    {
+      "from": "within",
+      "relation": "сопоставляет несколько",
+      "to": "condition"
+    },
+    {
+      "from": "counterbalance",
+      "relation": "распределяет порядок",
+      "to": "condition"
+    },
+    {
+      "from": "counterbalance",
+      "relation": "учитывает возможный",
+      "to": "carryover"
+    },
+    {
+      "from": "session",
+      "relation": "состоит из",
+      "to": "block"
+    },
+    {
+      "from": "session",
+      "relation": "включает",
+      "to": "practice"
+    },
+    {
+      "from": "block",
+      "relation": "соответствует одному",
+      "to": "condition"
+    },
+    {
+      "from": "block",
+      "relation": "содержит",
+      "to": "attempt"
+    },
+    {
+      "from": "task-set",
+      "relation": "предъявляется в рамках",
+      "to": "block"
+    },
+    {
+      "from": "attempt",
+      "relation": "завершается записью об",
+      "to": "outcome"
+    },
+    {
+      "from": "practice",
+      "relation": "предшествует основному",
+      "to": "block"
+    },
+    {
+      "from": "log",
+      "relation": "содержит",
+      "to": "event"
+    },
+    {
+      "from": "event",
+      "relation": "имеет",
+      "to": "timestamp"
+    },
+    {
+      "from": "event",
+      "relation": "может иметь метку",
+      "to": "monotonic"
+    },
+    {
+      "from": "event",
+      "relation": "может относиться к",
+      "to": "attempt"
+    },
+    {
+      "from": "log",
+      "relation": "выгружается в",
+      "to": "json"
+    },
+    {
+      "from": "missing",
+      "relation": "ограничивает расчёт",
+      "to": "latency"
+    },
+    {
+      "from": "missing",
+      "relation": "ограничивает расчёт",
+      "to": "tts-time"
+    },
+    {
+      "from": "survey",
+      "relation": "привязана к",
+      "to": "block"
+    },
+    {
+      "from": "text-mode",
+      "relation": "передаёт реплику для",
+      "to": "tutor"
+    },
+    {
+      "from": "within",
+      "relation": "сопоставляет показатели одной",
+      "to": "session"
+    },
+    {
+      "from": "counterbalance",
+      "relation": "распределяет",
+      "to": "task-set"
+    }
+  ]
+}

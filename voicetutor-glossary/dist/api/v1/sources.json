@@ -1,0 +1,100 @@
+[
+  {
+    "id": "nir",
+    "author": "Е. О. Захаренко",
+    "title": "Метрики и прототип VoiceTutor",
+    "note": "НИР № 2, Университет ИТМО, 2026. Рабочие определения проекта, разделы 2–4.",
+    "url": "method.html#nir"
+  },
+  {
+    "id": "protocol",
+    "author": "VoiceTutor",
+    "title": "Схема событий и правила подсчёта",
+    "note": "Сопроводительная заметка к словарю по структуре экспорта VoiceTutor 2.0.",
+    "url": "method.html#events"
+  },
+  {
+    "id": "slp",
+    "author": "D. Jurafsky, J. H. Martin",
+    "title": "Speech and Language Processing",
+    "note": "Учебник авторов, разделы о языковых моделях, речи и диалоге.",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/"
+  },
+  {
+    "id": "asrbook",
+    "author": "D. Jurafsky, J. H. Martin",
+    "title": "Automatic Speech Recognition",
+    "note": "Глава об ASR, эталонной транскрипции и расчёте WER.",
+    "url": "https://web.stanford.edu/~jurafsky/slp3/16.pdf"
+  },
+  {
+    "id": "speechapi",
+    "author": "MDN Web Docs",
+    "title": "Web Speech API",
+    "note": "Браузерные интерфейсы распознавания и синтеза речи.",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API"
+  },
+  {
+    "id": "speechguide",
+    "author": "MDN Web Docs",
+    "title": "Using the Web Speech API",
+    "note": "Примеры обработки транскрипции, промежуточного результата и оценки уверенности.",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API"
+  },
+  {
+    "id": "autotutor",
+    "author": "S. K. D’Mello, N. Dowell, A. Graesser",
+    "title": "Spoken versus typed contributions in an intelligent tutoring system",
+    "note": "Journal of Experimental Psychology: Applied, 2011. DOI 10.1037/a0022674.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21443377/"
+  },
+  {
+    "id": "codeaid",
+    "author": "M. Kazemitabaar и соавт.",
+    "title": "CodeAid",
+    "note": "CHI 2024. Проектирование помощи при обучении программированию. DOI 10.1145/3613904.3642773.",
+    "url": "https://arxiv.org/abs/2401.11314"
+  },
+  {
+    "id": "iso",
+    "author": "ISO",
+    "title": "ISO 9241-11:2018",
+    "note": "Usability: Definitions and concepts. Удобство использования в заданном контексте.",
+    "url": "https://www.iso.org/standard/63500.html"
+  },
+  {
+    "id": "cross",
+    "author": "K. Dwan и соавт.",
+    "title": "CONSORT extension to randomised crossover trials",
+    "note": "BMJ, 2019. Схемы порядка, периоды и эффекты переноса. DOI 10.1136/bmj.l4378.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6667942/"
+  },
+  {
+    "id": "time",
+    "author": "W3C",
+    "title": "High Resolution Time",
+    "note": "Монотонная шкала и начало отсчёта времени в веб-приложении.",
+    "url": "https://www.w3.org/TR/hr-time-3/"
+  },
+  {
+    "id": "otel",
+    "author": "OpenTelemetry",
+    "title": "Logs Data Model",
+    "note": "Структура записи события, время и атрибуты.",
+    "url": "https://opentelemetry.io/docs/specs/otel/logs/data-model/"
+  },
+  {
+    "id": "json",
+    "author": "IETF",
+    "title": "RFC 8259",
+    "note": "Стандарт текстового формата обмена данными JSON.",
+    "url": "https://www.rfc-editor.org/rfc/rfc8259"
+  },
+  {
+    "id": "nasa",
+    "author": "NASA",
+    "title": "NASA Task Load Index",
+    "note": "Описание шести шкал субъективной нагрузки. Используется для сопоставления с одиночным вопросом об усилии.",
+    "url": "https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/"
+  }
+]

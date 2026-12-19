@@ -1,0 +1,127 @@
+name: Verify Docker deployment
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'voicetutor-glossary/**'
+      - '.github/workflows/verify.yml'
+  pull_request:
+    paths:
+      - 'voicetutor-glossary/**'
+      - '.github/workflows/verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    name: Docker / ${{ matrix.arch }}
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: voicetutor-glossary
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.1'
+          cache: false
+      - name: Validate the catalogue and test Go handlers
+        run: |
+          python3 scripts/build.py
+          git diff --exit-code -- dist
+          test -z "$(git ls-files --others --exclude-standard dist)"
+          go test -v ./...
+          docker compose config --quiet
+      - name: Build, run and verify a Docker container
+        run: |
+          python3 scripts/verify_docker.py --arch "$ARCH" \
+            --log "../out/evidence/build-$ARCH.txt" \
+            --save "../out/images/glossary-linux-$ARCH.tar"
+      - name: Load the saved archive into Docker and verify it again
+        run: |
+          docker image rm voicetutor-glossary:1.0
+          python3 scripts/verify_docker.py --arch "$ARCH" \
+            --load "../out/images/glossary-linux-$ARCH.tar" \
+            --log "../out/evidence/load-$ARCH.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docker-${{ matrix.arch }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 10
+
+  package:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: docker-*
+          path: kit
+          merge-multiple: true
+      - name: Bundle source, Docker images and logs
+        run: |
+          git archive HEAD voicetutor-glossary .github/workflows/verify.yml | tar -xf - -C kit
+          cp voicetutor-glossary/README.md kit/README.md
+          cd kit
+          for arch in amd64 arm64; do
+            test -s "images/glossary-linux-$arch.tar"
+            for task in build load; do
+              grep -Fqx "PASS linux/$arch $task + run + HTTP" "evidence/$task-$arch.txt"
+            done
+          done
+          sha256sum images/*.tar > images/SHA256SUMS.txt
+          sha256sum --check images/SHA256SUMS.txt
+          zip -qr ../VoiceTutor-Docker-v1.0.zip .github README.md voicetutor-glossary images evidence
+          cd ..
+          unzip -tq VoiceTutor-Docker-v1.0.zip
+          sha256sum VoiceTutor-Docker-v1.0.zip > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployment-kit
+          path: |
+            VoiceTutor-Docker-v1.0.zip
+            SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release Docker kit 1.0')
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: deployment-kit
+      - name: Publish the verified kit once, without replacing an existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          gh release create docker-v1.0 VoiceTutor-Docker-v1.0.zip SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "VoiceTutor · Docker 1.0" \
+            --notes "Скачайте VoiceTutor-Docker-v1.0.zip. Архив содержит исходный код, Dockerfile, Compose, проверенные образы Linux AMD64 и ARM64, команды запуска и протоколы сборки и загрузки. Проверка: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

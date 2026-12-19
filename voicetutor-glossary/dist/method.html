@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-astryx-theme="neutral"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0a0a1a">
+<title>Материалы проекта · VoiceTutor</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><script src="appearance.js"></script><link rel="stylesheet" href="astryx/system.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><script src="layout.js" defer></script><script src="astryx/controls.js" defer></script>
+</head><body data-view="sources">
+<a class="skip" href="#main">К содержанию</a>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="index.html#term/wer" aria-label="VoiceTutor, словарь">
+      <img src="favicon.svg" alt="" width="34" height="34"><span>VoiceTutor</span>
+    </a>
+    <div id="asx-nav" class="nav-host" data-home="index.html"><nav class="tabs" aria-label="Основная навигация" data-asx-fallback>
+      <a data-nav="term" href="index.html#term/wer"><i data-icon="book"></i><span>Словарь</span></a>
+      <a data-nav="map" href="index.html#map"><i data-icon="map"></i><span>Карта<span class="nav-extra"> понятий</span></span></a>
+      <a data-nav="sources" href="index.html#sources"><i data-icon="library"></i><span>Источники</span></a>
+      <a data-nav="api" href="index.html#api"><i data-icon="braces"></i><span>API</span></a>
+    </nav></div>
+    <div class="nav-tools"><span id="theme-control"></span><a class="repo-link" href="https://github.com/zaharenkoliza/voicetutor-glossary-itmo" aria-label="Репозиторий глоссария на GitHub" title="Репозиторий на GitHub" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i><span>GitHub</span><i data-icon="external"></i></a></div>
+  </div>
+</header>
+<main id="main" class="shell method-main" tabindex="-1">
+  <a class="back-link" href="index.html#sources"><i data-icon="back"></i> К источникам</a>
+  <h1>Материалы проекта</h1>
+  <p class="method-lead">Рабочие определения показателей и правила чтения событий VoiceTutor.</p>
+  <article class="panel method-article">
+    <section id="nir"><h2>Метрики НИР № 2</h2>
+      <p>Е. О. Захаренко. «Формирование системы метрик и реализация экспериментального стенда для исследования голосового интерфейса в образовательном веб-приложении». Университет ИТМО, 2026. Раздел 2 задаёт показатели речевого канала и решения задач, разделы 3–4 описывают прототип и журнал взаимодействий.</p>
+      <p>В карточках TSR, FCRR и DCR указаны рабочие определения проекта. Количественная оценка самостоятельности требует правила разметки готовых ответов. Для FCRR явно указан знаменатель. DCR требует отдельного вопроса или процедуры оценки связности. Числовые примеры в глоссарии учебные.</p>
+    </section>
+    <section id="events"><h2>Схема журнала VoiceTutor 2.0</h2>
+      <p>Описания полей основаны на структуре проектного экспорта.</p>
+      <dl class="events">
+        <dt>sessionId · blockId · taskAttemptId</dt><dd>Объединяют события одного прохождения, этапа и попытки решения.</dd>
+        <dt>type · timestamp · monotonicMs</dt><dd>Тип действия, календарная отметка и время на монотонной шкале клиента.</dd>
+        <dt>task_start · answer_submit · task_end</dt><dd>Предъявление, отправка ответа и исход. Для TtS нужна первая правильная отправка после начала одной попытки.</dd>
+        <dt>tutor_request · tutor_response</dt><dd>Обращение и ответ. Число обращений и число содержательных подсказок подсчитываются раздельно.</dd>
+        <dt>stt_result · audio_playback_start</dt><dd>Для полной задержки сопоставляют окончание речи (speechFinishedAt) с началом воспроизведения соответствующего ответа (audioPlaybackStartedAt).</dd>
+        <dt>survey_response</dt><dd>Идентификатор опроса и ответы. Смысл балла задают формулировка вопроса и шкала.</dd>
+      </dl>
+      <p>Для расчёта показателя в конкретном прохождении необходимы события, указанные в его определении.</p>
+    </section>
+  </article>
+</main>
+<footer><div class="shell footer-inner"><span><strong>VoiceTutor</strong> · Университет ИТМО</span><a href="index.html#term/wer">Вернуться в словарь</a></div></footer>
+</body></html>

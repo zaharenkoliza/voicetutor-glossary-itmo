@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru" data-theme="light" data-astryx-theme="neutral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a1a">
+  <meta name="description" content="Глоссарий VoiceTutor. Определения, примеры и связи понятий исследования голосового интерфейса.">
+  <title>Глоссарий VoiceTutor</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="appearance.js"></script>
+  <link rel="stylesheet" href="astryx/system.css">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css">
+  <script src="layout.js" defer></script>
+  <script src="astryx/controls.js" defer></script>
+  <script src="graph.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  __APP_HEADER__
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="heading">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <h1 id="heading">Глоссарий <span>VoiceTutor</span></h1>
+          <p id="intro">Речь, учебный диалог и метрики голосового интерфейса.</p>
+          <ul id="stats" class="stats" aria-label="Объём глоссария"></ul>
+        </div>
+        <div class="signal" aria-hidden="true"><canvas id="signal-art"></canvas></div>
+      </div>
+    </section>
+    <div id="work" class="shell workspace"><p class="muted" role="status">Загрузка словаря…</p></div>
+  </main>
+  <footer><div class="shell footer-inner"><span><strong>VoiceTutor</strong> · Университет ИТМО</span><span>Технологическая практика · 2026–2027</span></div></footer>
+  <script id="offline-data" type="application/json">__CATALOGUE__</script>
+</body>
+</html>
